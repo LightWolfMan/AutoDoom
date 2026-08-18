@@ -42,6 +42,7 @@
 #include "e_player.h" // haleyjd: turbo cmd must alter playerclass info
 #include "f_wipe.h"
 #include "g_game.h"
+#include "r_main.h"
 #include "hal/i_timer.h"
 #include "hu_stuff.h"
 #include "i_system.h"
@@ -635,10 +636,29 @@ CONSOLE_COMMAND(spectate_prev, 0)
 
 CONSOLE_COMMAND(spectate_next, 0)
 {
-   int i = displayplayer + 1;
-
    if((gamestate != GS_LEVEL) || ((!demoplayback) && (GameType == gt_dm)))
       return;
+
+   // Com o PIP ligado a tecla passa a girar quem aparece no quadrinho, e a
+   // tela grande continua sendo a sua.
+   if(pip_active)
+   {
+      int start = (pip_player < 0 || pip_player >= MAXPLAYERS) ? displayplayer : pip_player;
+      for(int n = 1; n <= MAXPLAYERS; n++)
+      {
+         int i = (start + n) % MAXPLAYERS;
+         if(playeringame[i] && i != displayplayer)
+         {
+            pip_player = i;
+            // 10 segundos de escolha manual; depois volta para quem mais mata
+            pip_manual_until = gametic + 10 * TICRATE;
+            return;
+         }
+      }
+      return;
+   }
+
+   int i = displayplayer + 1;
 
    for(; i != displayplayer; i++)
    {

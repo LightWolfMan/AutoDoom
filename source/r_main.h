@@ -119,6 +119,15 @@ struct player_t;
 
 void R_RenderPlayerView(player_t *player, camera_t *viewcamera);
 
+// PIP: segunda visao, num retangulo qualquer da tela
+void R_RenderPipView(player_t *player, int x, int y, int w, int h);
+extern int pip_active;
+extern int pip_size;
+extern int pip_bottom;
+extern int pip_count;
+extern int pip_player;
+extern int pip_manual_until;
+
 //
 // R_ResetFOV
 // 

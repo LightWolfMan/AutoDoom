@@ -463,6 +463,19 @@ default_t defaults[] =
    DEFAULT_INT("comp_aircontrol", &default_comp[comp_aircontrol], &comp[comp_aircontrol],
                1, 0, 1, default_t::wad_yes, "Disable jumping for DOOM/Heretic"),
 
+   // PIP: visao de outro jogador num quadrinho no canto
+   DEFAULT_INT("pip", &pip_active, nullptr, 0, 0, 1, default_t::wad_no,
+               "1 to show another player's view in a corner box"),
+
+   DEFAULT_INT("pip_size", &pip_size, nullptr, 25, 10, 50, default_t::wad_no,
+               "PIP box size as a percentage of the screen"),
+
+   DEFAULT_INT("pip_bottom", &pip_bottom, nullptr, 0, 0, 1, default_t::wad_no,
+               "PIP row: 0=top of the screen, 1=bottom"),
+
+   DEFAULT_INT("pip_count", &pip_count, nullptr, 1, 1, 3, default_t::wad_no,
+               "How many PIP boxes to show, left to right"),
+
    // For key bindings, the values stored in the key_* variables       // phares
    // are the internal Doom Codes. The values stored in the default.cfg
    // file are the keyboard codes. I_ScanCode2DoomCode converts from
