@@ -276,6 +276,7 @@ extern  bool usergame;
 extern  bool demoplayback;
 extern  bool demorecording;
 extern  int  netbot;
+extern  int  copilot_mode;   // -1 = follow the -bots rule; 0/1 force it
 
 // Quit after playing a demo from cmdline.
 extern  bool singledemo;

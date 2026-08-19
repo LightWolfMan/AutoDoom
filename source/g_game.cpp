@@ -144,6 +144,10 @@ bool            democontinue;
 bool            demorecording;
 bool            demoplayback;
 int             netbot;               // number of single-player helper bots
+// -1 lets the -bots rule decide, as before; 0 and 1 force the bot that drives
+// YOUR character off or on. Exists so that "one companion bot AND the copilot"
+// can be asked for: with -bots alone, any count from 1 to 3 kills the copilot.
+int             copilot_mode = -1;
 bool            singledemo;           // quit after playing a demo from cmdline
 bool            precache = true;      // if true, load all graphics at start
 wbstartstruct_t wminfo;               // parms for world map / intermission
@@ -3244,6 +3248,12 @@ void G_AdjustNetBotSettings()
          bots[0].active = true;
       netgame = true;
    }
+
+   // -copilot outranks everything above: it is what separates "how many
+   // companions" from "the bot drives my character", which -bots folded into a
+   // single number.
+   if(copilot_mode >= 0)
+      bots[0].active = copilot_mode != 0;
 }
 
 //

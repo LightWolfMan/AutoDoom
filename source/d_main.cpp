@@ -1722,6 +1722,13 @@ static void D_DoomInit()
    if((p = M_CheckParm("-bots")) && p < myargc - 1)
       netbot = atoi(myargv[p + 1]);
 
+   // -copilot <0|1>: tells the bot that drives YOUR character apart from the
+   // companion count. Without the parameter nothing changes -- the old -bots
+   // rule still decides.
+   copilot_mode = -1;
+   if((p = M_CheckParm("-copilot")) && p < myargc - 1)
+      copilot_mode = atoi(myargv[p + 1]) != 0;
+
    if((netgame || M_CheckParm("-solo-net") || netbot) &&
       GameType == gt_single)
    {
